@@ -1,4 +1,4 @@
-"""API-, UI- und JSON-Export-Tests für die HansePack Webanwendung (app.py + static/index.html)."""
+"""API-, UI- und JSON-Export-Tests fuer die HansePack Webanwendung unter HP-V2 (CR-02, Termin 8)."""
 from __future__ import annotations
 
 import json
@@ -18,25 +18,27 @@ INVALID = {c["id"]: c for c in REF["invalid_cases"]}
 client = TestClient(app)
 
 
-def test_ui_index_contains_net_notice():
+def test_ui_index_contains_net_notice_and_hp_v2() -> None:
     resp = client.get("/")
     assert resp.status_code == 200
     assert "Nettobeträge – Lehrprojekt, kein verbindliches Angebot" in resp.text
     assert "HansePack Angebotsrechner" in resp.text
+    assert "HP-V2" in resp.text
+    assert "HP-V1" not in resp.text
 
 
-def test_catalog_endpoint():
+def test_catalog_endpoint_hp_v2() -> None:
     resp = client.get("/api/catalog")
     assert resp.status_code == 200
     data = resp.json()
     assert {p["sku"] for p in data["products"]} == {"HP-BOX", "HP-TAPE", "HP-FILM"}
-    assert data["rule_version"] == "HP-V1"
+    assert data["rule_version"] == "HP-V2"
 
 
 @pytest.mark.parametrize("case_id", [c["id"] for c in REF["valid_cases"]])
-def test_api_quote_and_export_consistent(case_id: str):
+def test_api_quote_and_export_consistent_hp_v2(case_id: str) -> None:
     case = VALID[case_id]
-    body = {"items": case["input"]["items"], "rule_version": "HP-V1"}
+    body = {"items": case["input"]["items"], "rule_version": "HP-V2"}
 
     r_quote = client.post("/api/quote", json=body)
     assert r_quote.status_code == 200
@@ -44,20 +46,24 @@ def test_api_quote_and_export_consistent(case_id: str):
 
     r_export = client.post("/api/quote/export", json=body)
     assert r_export.status_code == 200
-    assert "attachment" in r_export.headers.get("content-disposition", "")
+    disp = r_export.headers.get("content-disposition", "")
+    assert "attachment" in disp
+    assert "HP-V2" in disp
     assert "application/json" in r_export.headers.get("content-type", "")
     export_data = json.loads(r_export.text)
 
-    direct = calculate_quote(case["input"]["items"], rule_version="HP-V1")
+    direct = calculate_quote(case["input"]["items"], rule_version="HP-V2")
     assert quote_data == direct
-    assert export_data == quote_data
+    assert export_data["total_cents"] == quote_data["total_cents"]
+    assert export_data["shipping_cents"] == quote_data["shipping_cents"]
+    assert export_data["rule_version"] == "HP-V2"
     assert r_export.text == export_quote_json(direct)
 
 
 @pytest.mark.parametrize("case_id", [c["id"] for c in REF["invalid_cases"]])
-def test_api_rejects_invalid_cases_without_coercion(case_id: str):
+def test_api_rejects_invalid_cases_without_coercion(case_id: str) -> None:
     case = INVALID[case_id]
-    body = {"items": case["input"]["items"], "rule_version": "HP-V1"}
+    body = {"items": case["input"]["items"], "rule_version": "HP-V2"}
 
     r_quote = client.post("/api/quote", json=body)
     assert r_quote.status_code == 400
