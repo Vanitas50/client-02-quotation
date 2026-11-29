@@ -30,13 +30,13 @@ def load_catalog() -> dict[str, dict]:
     return products_by_sku
 
 
-def calculate_quote(items: list[dict], rule_version: str = "HP-V1") -> dict:
+def calculate_quote(items: list[dict], rule_version: str = "HP-V2") -> dict:
     """
     Berechnet das Angebot basierend auf den Artikeln und der Regelversion.
     
     Args:
         items: Liste von Dictionaries mit 'sku' und 'quantity'.
-        rule_version: Version der Preisregeln (Standard: HP-V1).
+        rule_version: Version der Preisregeln (Standard: HP-V2).
     
     Returns:
         Dictionary mit dem Angebotsresultat.
@@ -45,10 +45,10 @@ def calculate_quote(items: list[dict], rule_version: str = "HP-V1") -> dict:
         QuotationError: Bei ungültiger Eingabe.
     """
     # Validierung der Regelversion
-    if rule_version != "HP-V1":
+    if rule_version != "HP-V2":
         raise QuotationError(
             reason="invalid_rule_version",
-            message=f"Ungültige Regelversion: {rule_version}. Nur HP-V1 unterstützt."
+            message=f"Ungültige Regelversion: {rule_version}. Nur HP-V2 unterstützt."
         )
     
     # Laden des Katalogs (returns products_by_sku dict)
@@ -177,9 +177,9 @@ def calculate_quote(items: list[dict], rule_version: str = "HP-V1") -> dict:
             "net_cents": net_cents
         })
     
-    # Versandberechnung nach HP-V1 Regeln
-    if goods_net_cents < 50000:
-        shipping_cents = 1200
+    # Versandberechnung nach HP-V2 Regeln
+    if goods_net_cents < 40000:
+        shipping_cents = 1500
     else:
         shipping_cents = 0
     
@@ -237,10 +237,10 @@ def build_export_payload(quote: dict) -> dict:
             message=f"Feld 'currency' muss ein String sein."
         )
     
-    if quote["rule_version"] != "HP-V1":
+    if quote["rule_version"] != "HP-V2":
         raise QuotationError(
             reason="invalid_rule_version_in_payload",
-            message=f"Im Export-Payload ist nur die Regelversion 'HP-V1' erlaubt (aktuell: {quote['rule_version']})."
+            message=f"Im Export-Payload ist nur die Regelversion 'HP-V2' erlaubt (aktuell: {quote['rule_version']})."
         )
     
     # lines muss eine Liste von Dicts sein

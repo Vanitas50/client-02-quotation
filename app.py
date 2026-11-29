@@ -1,4 +1,4 @@
-"""HansePack Angebotsrechner Web-App (HP-V1) – Factory-Task HP-T7-B-WEBUI."""
+"""HansePack Angebotsrechner Web-App (HP-V2) – Factory-Task HP-T8-C-WEBUI."""
 from __future__ import annotations
 import json
 from pathlib import Path
@@ -9,7 +9,7 @@ from fastapi.responses import HTMLResponse, JSONResponse
 # Import helper functions from quotation.py (assumed to exist in the project structure)
 # from quotation import load_catalog, calculate_quote, build_export_payload, export_quote_json, QuotationError
 
-app = FastAPI(title="HansePack Angebotsrechner (HP-V1)")
+app = FastAPI(title="HansePack Angebotsrechner (HP-V2)")
 
 @app.get("/")
 async def serve_ui(request: Request):
@@ -34,7 +34,7 @@ async def get_catalog():
         return JSONResponse(
             content={
                 "currency": "EUR",
-                "rule_version": "HP-V1",
+                "rule_version": "HP-V2",
                 "products": list(catalog.values())
             }
         )
@@ -64,7 +64,7 @@ async def calculate_quote(request: Request):
                 content={"error": {"reason": "MissingField", "message": 'Field "items" is required.'}}
             )
         
-        rule_version = data.get("rule_version", "HP-V1")
+        rule_version = data.get("rule_version", "HP-V2")
         items = data["items"]
         
         from quotation import calculate_quote, build_export_payload
@@ -106,7 +106,7 @@ async def export_quote(request: Request):
                 content={"error": {"reason": "MissingField", "message": 'Field "items" is required.'}}
             )
         
-        rule_version = data.get("rule_version", "HP-V1")
+        rule_version = data.get("rule_version", "HP-V2")
         items = data["items"]
         
         from quotation import calculate_quote, export_quote_json
@@ -116,7 +116,7 @@ async def export_quote(request: Request):
         return Response(
             content=json_content,
             media_type="application/json; charset=utf-8",
-            headers={"Content-Disposition": 'attachment; filename="hansepack-angebot-HP-V1.json"'}
+            headers={"Content-Disposition": 'attachment; filename="hansepack-angebot-HP-V2.json"'}
         )
     
     except json.JSONDecodeError:

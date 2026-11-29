@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8" />
-<title>HansePack Angebotsrechner</title>
+<title>HansePack Angebotsrechner (HP-V2)</title>
 <style>
   body { font-family: sans-serif; max-width: 600px; margin: 2rem auto; padding: 1rem; }
   h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
@@ -50,18 +50,14 @@
   </table>
 
   <div style="margin-top: 1rem; display:none;" id="totals-section">
-    <p><strong>Währung / Regelversion:</strong> <span id="currency">EUR</span> / <span id="rule-version">HP-V1</span></p>
+    <p><strong>Währung / Regelversion:</strong> <span id="currency">EUR</span> / <span id="rule-version">HP-V2</span></p>
     <p><strong>Warenwert (Netto):</strong> <span id="goods-net">0</span> ct</p>
     <p><strong>Versand:</strong> <span id="shipping">0</span> ct</p>
     <p><strong>Gesamt (Netto):</strong> <span id="total">0</span> ct</p>
   </div>
 
   <script>
-    let catalogProducts = [
-      { sku: 'HP-BOX', name_de: 'Versandkarton', unit_price_cents: 250 },
-      { sku: 'HP-TAPE', name_de: 'Klebeband', unit_price_cents: 400 },
-      { sku: 'HP-FILM', name_de: 'Stretchfolie', unit_price_cents: 1250 }
-    ];
+    let catalogProducts = [];
     let lastValidPayload = null;
 
     function parseQuantityRaw(raw) {
@@ -102,7 +98,7 @@
         sku: row.querySelector('.sku-input').value,
         quantity: parseQuantityRaw(row.querySelector('.qty-input').value)
       }));
-      return { items, rule_version: 'HP-V1' };
+      return { items, rule_version: 'HP-V2' };
     }
 
     async function calculateQuote() {
@@ -185,7 +181,7 @@
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'hansepack-angebot-HP-V1.json';
+        a.download = 'hansepack-angebot-HP-V2.json';
         document.body.appendChild(a);
         a.click();
         a.remove();
