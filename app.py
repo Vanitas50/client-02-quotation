@@ -1,4 +1,4 @@
-"""HansePack Angebotsrechner Web-App (HP-V2) – Factory-Task HP-T8-C-WEBUI."""
+"""HansePack Angebotsrechner Web-App (HP-V2) – Factory-Task HP-T7-B-WEBUI."""
 from __future__ import annotations
 import json
 from pathlib import Path

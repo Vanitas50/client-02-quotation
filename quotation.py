@@ -36,7 +36,7 @@ def calculate_quote(items: list[dict], rule_version: str = "HP-V2") -> dict:
     
     Args:
         items: Liste von Dictionaries mit 'sku' und 'quantity'.
-        rule_version: Version der Preisregeln (Standard: HP-V2).
+        rule_version: Version der Preisregeln (Standard: HP-V1).
     
     Returns:
         Dictionary mit dem Angebotsresultat.
