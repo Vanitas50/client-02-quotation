@@ -37,5 +37,5 @@ uvicorn app:app --host 127.0.0.1 --port 8000
 
 ## 3. Technischer Freigabestatus vs. Kundenabnahme (`B6`, `D1`, `HP-AC09`)
 
-- **Technische Team-Freigabe (PepeGroup):** ✅ **Technisch freigegeben** (Lars Boos am `2026-11-30` für Produktcode-Commit `6c3ca5c`, Tag `HP-V2-v1.0`; `68/68` Tests grün, Fresh-Clone verifiziert, Live-`uvicorn`-Check `Q12` bestanden, `0` bekannte technische Restmängel).
+- **Technische Team-Freigabe (PepeGroup):** ✅ **Technisch freigegeben** (Lars Boos am `2026-11-30` für Produktcode-Commit `9b0ea3e`, Tag `HP-V2-v1.0`; `68/68` Tests grün, Fresh-Clone verifiziert, Live-`uvicorn`-Check `Q12` bestanden, `0` bekannte technische Restmängel).
 - **Formale Kundenabnahme (Dozent in Rolle HansePack):** ⏳ **Ausstehend** (Entscheidung erfolgt im Termin 8; keine Selbstbehauptung *„vom Kunden akzeptiert“*).
